@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0",
+  "generator": "tailor-sift",
+  "as_of": "2026-12-01",
+  "subject": {
+    "name": "Alex Example",
+    "identities": ["alex@example.com", "a.example", "alexexample@users.noreply.github.com"],
+    "profiles": {"github": "alex-example-dev"}
+  },
+  "tracks": [
+    {"id": "BE", "name": "Backend"},
+    {"id": "FE", "name": "Frontend"},
+    {"id": "FS", "name": "Full stack"},
+    {"id": "DATA", "name": "Data"},
+    {"id": "OPS", "name": "DevOps / platform"},
+    {"id": "SEC", "name": "Security"},
+    {"id": "QA", "name": "Quality / testing"},
+    {"id": "LEAD", "name": "Leadership"},
+    {"id": "PAY", "name": "Payments and billing"}
+  ],
+  "sources": [
+    {
+      "id": "acme-billing",
+      "name": "Acme billing platform",
+      "public_name": "a subscription billing platform",
+      "context": "work",
+      "visibility": "confidential",
+      "vcs": "svn",
+      "role": "backend developer, later tech lead",
+      "period": {"start": "2019-03", "end": "present"},
+      "commits": {"subject": 2140, "total": 6900},
+      "ai_assistance": "some",
+      "notes": "82% of commit messages empty; features inferred from code. Client names in branch names are under NDA."
+    },
+    {
+      "id": "tinyqueue",
+      "name": "tinyqueue",
+      "context": "community",
+      "visibility": "public",
+      "vcs": "git",
+      "url": "https://github.com/alex-example-dev/tinyqueue",
+      "role": "creator and maintainer",
+      "period": {"start": "2021-05", "end": "2026-10"},
+      "commits": {"subject": 412, "total": 455},
+      "ai_assistance": "none",
+      "notes": ""
+    },
+    {
+      "id": "upstream-prs",
+      "name": "Upstream pull requests",
+      "context": "community",
+      "visibility": "public",
+      "vcs": "api",
+      "period": {"start": "2020", "end": "2026"},
+      "ai_assistance": "none",
+      "notes": "From the GitHub API: 9 PRs to 6 third-party repos, 7 merged."
+    },
+    {
+      "id": "budget-app",
+      "name": "budget-app",
+      "context": "personal",
+      "visibility": "private",
+      "vcs": "git",
+      "role": "sole author",
+      "period": {"start": "2025-11", "end": "2026-02"},
+      "commits": {"subject": 64, "total": 64},
+      "ai_assistance": "heavy",
+      "notes": "CLAUDE.md present; 51 of 64 commits co-authored with an AI agent."
+    },
+    {
+      "id": "thesis",
+      "name": "MSc thesis: anomaly detection on payment streams",
+      "context": "education",
+      "visibility": "public",
+      "vcs": "git",
+      "period": {"start": "2018-02", "end": "2018-12"},
+      "commits": {"subject": 120, "total": 120},
+      "ai_assistance": "none",
+      "notes": ""
+    }
+  ],
+  "projects": [
+    {
+      "id": "billing-rewrite",
+      "name": "Acme billing platform rewrite",
+      "public_name": "Subscription billing platform rewrite",
+      "source_ids": ["acme-billing"],
+      "role": "tech lead (team of 4)",
+      "period": {"start": "2023-01", "end": "present"},
+      "summary": "Moved a monolithic invoicing system to Spring Boot services with event-driven payment reconciliation.",
+      "highlights": [
+        "Split the monolith into 7 Spring Boot services behind an API gateway",
+        "Designed idempotent payment webhooks and nightly reconciliation against the payment provider",
+        "Led the Spring Boot 2 to 3 migration across all services"
+      ],
+      "skills": ["java", "spring-boot", "postgresql", "kafka", "payments-domain", "junit"],
+      "tracks": ["BE", "PAY"],
+      "visibility": "confidential",
+      "ai_assistance": "some",
+      "strength": "strong"
+    },
+    {
+      "id": "tinyqueue",
+      "name": "tinyqueue",
+      "source_ids": ["tinyqueue"],
+      "role": "creator and maintainer",
+      "period": {"start": "2021-05", "end": "present"},
+      "summary": "Embeddable job queue for Go services with at-least-once delivery on PostgreSQL.",
+      "highlights": [
+        "1,900 GitHub stars, used by 300+ public repositories",
+        "Reviewed and merged 85 community pull requests"
+      ],
+      "skills": ["go", "postgresql", "code-review"],
+      "tracks": ["BE", "LEAD"],
+      "visibility": "public",
+      "url": "https://github.com/alex-example-dev/tinyqueue",
+      "ai_assistance": "none",
+      "strength": "strong"
+    }
+  ],
+  "skills": [
+    {
+      "id": "java",
+      "name": "Java",
+      "category": "languages",
+      "aliases": ["Java 17", "Java 21", "JVM"],
+      "versions": "8 to 21",
+      "period": {"start": "2019", "end": "present"},
+      "factors": {"depth": 4, "sustain": 5, "volume": 5, "ownership": 4, "impact": 4},
+      "tracks": ["BE"],
+      "ai_assistance": "some",
+      "cv": "yes",
+      "evidence": [
+        {
+          "source_id": "acme-billing",
+          "project_id": "billing-rewrite",
+          "what": "all billing services; Java 21 records and virtual threads in the 2025 services",
+          "refs": ["services/invoicing/src/main/java", "r18842"],
+          "attribution": "authored",
+          "strength": "strong"
+        }
+      ]
+    },
+    {
+      "id": "spring-boot",
+      "name": "Spring Boot",
+      "category": "backend",
+      "aliases": ["SpringBoot", "Spring Framework", "Spring"],
+      "versions": "2.1 to 3.3",
+      "period": {"start": "2019", "end": "present"},
+      "factors": {"depth": 4, "sustain": 5, "volume": 5, "ownership": 4, "impact": 4},
+      "tracks": ["BE"],
+      "ai_assistance": "some",
+      "cv": "yes",
+      "evidence": [
+        {
+          "source_id": "acme-billing",
+          "project_id": "billing-rewrite",
+          "what": "7 services, led the Spring Boot 3 migration",
+          "refs": ["services/pom.xml", "r20311"],
+          "attribution": "authored",
+          "strength": "strong"
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "category": "languages",
+      "aliases": ["Golang"],
+      "period": {"start": "2021-05", "end": "2026-10"},
+      "factors": {"depth": 4, "sustain": 4, "volume": 4, "ownership": 5, "impact": 4},
+      "tracks": ["BE"],
+      "ai_assistance": "none",
+      "cv": "partial",
+      "evidence": [
+        {
+          "source_id": "tinyqueue",
+          "project_id": "tinyqueue",
+          "what": "authored the queue engine, lease handling and retry scheduler",
+          "refs": ["queue/lease.go", "a1b2c3d"],
+          "attribution": "authored",
+          "strength": "strong"
+        },
+        {
+          "source_id": "upstream-prs",
+          "what": "merged fix for context cancellation in a popular PostgreSQL driver",
+          "refs": ["https://github.com/example/pgdriver/pull/123"],
+          "attribution": "upstream-pr",
+          "strength": "medium"
+        }
+      ]
+    },
+    {
+      "id": "postgresql",
+      "name": "PostgreSQL",
+      "category": "data",
+      "aliases": ["Postgres", "SQL"],
+      "period": {"start": "2019", "end": "present"},
+      "factors": {"depth": 4, "sustain": 5, "volume": 4, "ownership": 4, "impact": 4},
+      "tracks": ["BE", "DATA"],
+      "ai_assistance": "none",
+      "cv": "yes",
+      "evidence": [
+        {
+          "source_id": "tinyqueue",
+          "project_id": "tinyqueue",
+          "what": "SKIP LOCKED queue tables, advisory locks, partitioned job history",
+          "refs": ["migrations/0004_partition_history.sql"],
+          "attribution": "authored",
+          "strength": "strong"
+        },
+        {
+          "source_id": "acme-billing",
+          "what": "schema design and hand-written migrations for invoices and ledgers",
+          "refs": ["db/migrations"],
+          "attribution": "authored",
+          "strength": "strong"
+        }
+      ]
+    },
+    {
+      "id": "kafka",
+      "name": "Apache Kafka",
+      "category": "messaging",
+      "aliases": ["Kafka"],
+      "period": {"start": "2024-02", "end": "present"},
+      "factors": {"depth": 3, "sustain": 3, "volume": 2, "ownership": 3, "impact": 4},
+      "tracks": ["BE"],
+      "ai_assistance": "some",
+      "cv": "no",
+      "evidence": [
+        {
+          "source_id": "acme-billing",
+          "project_id": "billing-rewrite",
+          "what": "payment event topics, outbox publisher and consumer retries",
+          "refs": ["services/payments/src/main/java/.../OutboxPublisher.java"],
+          "attribution": "authored",
+          "strength": "strong"
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "category": "frontend",
+      "aliases": ["React.js", "ReactJS"],
+      "versions": "18 to 19",
+      "period": {"start": "2025-11", "end": "2026-02"},
+      "factors": {"depth": 2, "sustain": 1, "volume": 2, "ownership": 5, "impact": 1},
+      "tracks": ["FE", "FS"],
+      "ai_assistance": "heavy",
+      "cv": "no",
+      "evidence": [
+        {
+          "source_id": "budget-app",
+          "what": "dashboard and forms of a personal budgeting app",
+          "refs": ["web/src/routes"],
+          "attribution": "co-authored",
+          "strength": "medium"
+        }
+      ],
+      "notes": "Built with an AI agent; present as product design and review, not hands-on React depth."
+    },
+    {
+      "id": "junit",
+      "name": "JUnit 5 and Mockito",
+      "category": "testing",
+      "aliases": ["JUnit", "Mockito", "JUnit 5"],
+      "period": {"start": "2020", "end": "present"},
+      "factors": {"depth": 3, "sustain": 5, "volume": 4, "ownership": 4, "impact": 3},
+      "tracks": ["BE", "QA"],
+      "ai_assistance": "some",
+      "cv": "no",
+      "evidence": [
+        {
+          "source_id": "acme-billing",
+          "what": "about 300 test classes, Testcontainers-based integration tests",
+          "refs": ["services/*/src/test"],
+          "attribution": "last-author",
+          "strength": "medium"
+        }
+      ]
+    },
+    {
+      "id": "payments-domain",
+      "name": "Payments and subscription billing",
+      "category": "domain",
+      "aliases": ["billing", "payments", "invoicing"],
+      "period": {"start": "2018-02", "end": "present"},
+      "factors": {"depth": 4, "sustain": 5, "volume": 4, "ownership": 4, "impact": 4},
+      "tracks": ["PAY"],
+      "ai_assistance": "none",
+      "cv": "partial",
+      "evidence": [
+        {
+          "source_id": "acme-billing",
+          "project_id": "billing-rewrite",
+          "what": "invoicing, dunning, proration and provider reconciliation",
+          "refs": ["services/invoicing", "services/payments"],
+          "attribution": "authored",
+          "strength": "strong"
+        },
+        {
+          "source_id": "thesis",
+          "what": "anomaly detection on card payment streams",
+          "refs": ["thesis/chapter3.tex"],
+          "attribution": "authored",
+          "strength": "medium"
+        }
+      ]
+    },
+    {
+      "id": "code-review",
+      "name": "Code review and open-source maintenance",
+      "category": "leadership",
+      "aliases": ["code review", "open source"],
+      "period": {"start": "2021-05", "end": "present"},
+      "factors": {"depth": 3, "sustain": 4, "volume": 4, "ownership": 5, "impact": 4},
+      "tracks": ["LEAD"],
+      "ai_assistance": "none",
+      "cv": "no",
+      "evidence": [
+        {
+          "source_id": "tinyqueue",
+          "project_id": "tinyqueue",
+          "what": "reviewed and merged 85 community pull requests, triaged 300+ issues",
+          "refs": ["GitHub search: is:pr is:merged reviewed-by:alex-example-dev"],
+          "attribution": "upstream-pr",
+          "strength": "strong"
+        }
+      ]
+    },
+    {
+      "id": "aws",
+      "name": "AWS",
+      "category": "devops",
+      "aliases": ["Amazon Web Services"],
+      "period": {"start": "2022", "end": "2023"},
+      "factors": {"depth": 2, "sustain": 2, "volume": 1, "ownership": 2, "impact": 2},
+      "tracks": ["OPS"],
+      "ai_assistance": "unknown",
+      "cv": "yes",
+      "evidence": [
+        {
+          "what": "user reports running the billing staging environment on ECS; no repository evidence",
+          "attribution": "self-reported",
+          "strength": "weak"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "id": "tinyqueue-stars",
+      "label": "tinyqueue GitHub stars",
+      "value": "1,900",
+      "as_of": "2026-11-30",
+      "source": "GitHub API",
+      "verified": true,
+      "visibility": "public",
+      "project_id": "tinyqueue"
+    },
+    {
+      "id": "billing-volume",
+      "label": "Invoices generated per month by the billing platform",
+      "value": "2M+",
+      "as_of": "2026-06",
+      "source": "user statement; not in the repository",
+      "verified": false,
+      "visibility": "confidential",
+      "project_id": "billing-rewrite"
+    }
+  ],
+  "cv": {
+    "path": "cv.tex",
+    "compared_at": "2026-12-01",
+    "claims_to_verify": [
+      {
+        "claim": "5+ years of AWS",
+        "finding": "No infrastructure code in any repository; only self-reported use in 2022-2023.",
+        "suggestion": "Reword to 'AWS (ECS) for staging environments' or drop."
+      }
+    ]
+  },
+  "caveats": [
+    "svn evidence for acme-billing relies partly on last-author data because most commit messages are empty.",
+    "budget-app was built with heavy AI-agent assistance."
+  ]
+}

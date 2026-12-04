@@ -1,0 +1,49 @@
+name: Bug
+description: The skill or its scripts did the wrong thing. One bug per issue.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Put the repro first and keep it short. Don't paste anything from your catalog or repositories that you wouldn't publish: skills.json and evidence notes can hold employer internals and client names.
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+      description: The plugin version, or the commit SHA you installed from.
+      placeholder: 1.0.0, or 4588b32
+    validations:
+      required: true
+  - type: input
+    id: harness
+    attributes:
+      label: Agent, version and install route
+      description: e.g. Claude Code 2.1.336 via the plugin, Codex 0.172 via the marketplace, Cursor via skills.sh.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and effort
+      description: e.g. Opus, high effort.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Python, OS and VCS
+      description: e.g. Python 3.12 on macOS 15, git 2.47, svn 1.14.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: The smallest steps that show the bug, the command or prompt you ran, and what you got. Paste error output.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+      description: What should have happened instead, and which line of SKILL.md or the references says so, if any.
+    validations:
+      required: true

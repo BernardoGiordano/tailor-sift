@@ -1,0 +1,23 @@
+{
+  "name": "tailor-sift",
+  "version": "1.0.0",
+  "description": "Map your real coding skills from git, svn and hg history into an evidence-backed, scored catalog, then tailor CVs and job applications from it.",
+  "author": {
+    "name": "Bernardo Giordano",
+    "url": "https://github.com/BernardoGiordano"
+  },
+  "homepage": "https://github.com/BernardoGiordano/tailor-sift",
+  "repository": "https://github.com/BernardoGiordano/tailor-sift",
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "cv",
+    "resume",
+    "career",
+    "portfolio",
+    "git"
+  ],
+  "skills": [
+    "./skills/tailor-sift"
+  ]
+}

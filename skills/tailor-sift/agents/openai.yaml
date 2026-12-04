@@ -1,0 +1,3 @@
+interface:
+  display_name: "Tailor Sift"
+  short_description: "Evidence-backed skills catalog from your commits"

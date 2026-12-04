@@ -11,22 +11,6 @@ An agent skill for Claude Code, Codex and other [Agent Skills](https://agentskil
 - flagship **projects** with CV-ready highlights, **quotable metrics** with sources, and a **gap analysis** against your current CV
 - output is `skills.json`, with a stable [JSON Schema](skills/tailor-sift/references/skills.schema.json), plus a readable `SKILLS.md`, so other tools (tailored-CV generators, job matchers) can use it directly
 
-## What you get
-
-An excerpt of [examples/SKILLS.md](examples/SKILLS.md), rendered from the fictional [example catalog](skills/tailor-sift/assets/example-skills.json):
-
-| Skill | Score | Lvl | Conf | Period | Evidence | Src | CV |
-|---|---|---|---|---|---|---|---|
-| Java (8 to 21) | 89 | A | H 0.90 | 2019-now | all billing services; Java 21 records and virtual threads in the 2025 services | W | Y |
-| Go | 85 | A | H 0.95 | 2021-2026 | authored the queue engine, lease handling and retry scheduler (tinyqueue) | O | ~ |
-| Apache Kafka | 64 | B | H 0.90 | 2024-now | payment event topics, outbox publisher and consumer retries | W | N |
-| React (18 to 19) ‡ | 48 | C | M 0.54 | 2025-2026 | dashboard and forms of a personal budgeting app | P | N |
-| AWS | 39 | C | L 0.20 | 2022-2023 | user reports running the billing staging environment on ECS; no repository evidence | | Y |
-
-> **Claims to verify or reword**: "5+ years of AWS". No infrastructure code in any repository; only self-reported use in 2022-2023.
-
-‡ marks work built with heavy AI-agent assistance. Src: W work, O public open source, P private personal.
-
 ## Install
 
 Pick one route per agent. A plugin updates when a new version is released. skills.sh copies files you own and update by hand. Installing both gives you the skill twice.

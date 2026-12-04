@@ -1,0 +1,22 @@
+{
+  "name": "tailor-sift",
+  "owner": {
+    "name": "Bernardo Giordano",
+    "url": "https://github.com/BernardoGiordano"
+  },
+  "description": "The tailor-sift agent skill as an installable plugin.",
+  "plugins": [
+    {
+      "name": "tailor-sift",
+      "source": "./",
+      "description": "Map your real coding skills from version history into an evidence-backed, scored catalog, then tailor CVs from it.",
+      "category": "productivity",
+      "keywords": [
+        "cv",
+        "resume",
+        "career",
+        "git"
+      ]
+    }
+  ]
+}

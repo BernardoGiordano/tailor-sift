@@ -1,0 +1,9 @@
+# Skill output: may hold employer internals and client names
+tailor-sift-out/
+
+# Eval runs
+evals/results/
+
+__pycache__/
+*.pyc
+.DS_Store

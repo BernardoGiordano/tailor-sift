@@ -1,6 +1,8 @@
 ---
 name: tailor-sift
-description: Map a developer's real coding skills from their version-controlled folders (git, svn, mercurial) into an evidence-backed catalog where every skill has a 0-100 score, A/B/C level, confidence, period, tracks and evidence (file paths, commit SHAs), plus flagship projects, quotable metrics and a gap analysis against their CV. Output is skills.json (stable JSON Schema) and a readable SKILLS.md, ready for other tools such as tailored-CV generators. Use this whenever someone wants to inventory, audit or prove their programming skills from repositories, a workspace or commit history, build or refresh a skills knowledge base, find what their CV is missing or overclaims, or rank their skills against a job description to tailor a CV or application, even if they never say "skills catalog".
+description: Map a developer's real coding skills from their git, svn or mercurial history into an evidence-backed catalog (skills.json and SKILLS.md) where each skill has a 0-100 score, A/B/C level, confidence and evidence down to file paths and commit SHAs. Use when someone wants to inventory or prove their programming skills from repositories or commit history, build or refresh a skills catalog, find what their CV misses or overclaims, or rank their skills against a job ad to tailor a CV, even if they never say "skills catalog".
+license: MIT
+compatibility: Requires Python 3.9+ (standard library only) and the git, svn or hg command-line tools for the repositories scanned.
 ---
 
 # Tailor Sift
@@ -9,7 +11,7 @@ Sift a developer's version history for the skills it proves, then tailor every C
 
 A CV should claim what the code can back up, no more and no less. Developers under-claim most of what they have done, because it is buried in thousands of commits, and over-claim things they touched once. This skill turns repositories into a calibrated, evidence-linked catalog that people and tools can trust.
 
-`<skill-dir>` below means the folder that contains this file. The scripts need only Python 3.8+ and the VCS command-line tools (`git`, `svn`, `hg`) for the repositories at hand. They read repositories and never write to them.
+`<skill-dir>` below means the folder that contains this file. In Claude Code that folder is `${CLAUDE_SKILL_DIR}`. The scripts need only Python 3.9+ and the VCS command-line tools (`git`, `svn`, `hg`) for the repositories at hand. They read repositories and never write to them.
 
 ## What you produce
 

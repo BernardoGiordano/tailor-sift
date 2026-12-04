@@ -1,6 +1,6 @@
 # tailor-sift
 
-[![Check](https://github.com/BernardoGiordano/tailor-sift/actions/workflows/check.yml/badge.svg)](https://github.com/BernardoGiordano/tailor-sift/actions/workflows/check.yml)
+[![skills.sh](https://skills.sh/b/BernardoGiordano/tailor-sift)](https://skills.sh/BernardoGiordano/tailor-sift) [![Check](https://github.com/BernardoGiordano/tailor-sift/actions/workflows/check.yml/badge.svg)](https://github.com/BernardoGiordano/tailor-sift/actions/workflows/check.yml)
 
 *Sift your commit history. Tailor every CV. (Tailor's Version.)*
 

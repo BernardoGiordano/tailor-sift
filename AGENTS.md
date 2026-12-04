@@ -21,6 +21,9 @@ This repo ships one agent skill, `tailor-sift`, as a Claude Code plugin that Cod
 - Keep the scripts standard-library only and working on Python 3.9.
 - The scripts only read repositories. Never add a code path that writes to one.
 - The plugin name `tailor-sift` is permanent, because installs are keyed on it.
+- The icon is the PNG in .claude-plugin. Anthropic's directory reads it once, at the first submission, so replacing it later changes nothing.
+- Anthropic's directory holds a version for manual review when a non-image file passes 256 KiB, the repo passes 512 files, or a file names a bundled image inside backticks or a code block. Name images in plain text.
+- When the skill gains a new way to run commands or reach the network, list it in the README's Privacy section. The directory's security scan fails behavior the README doesn't disclose.
 - No em-dashes in any file. Rewrite the sentence instead.
 - The example data is fictional. Never put real employer, client or personal data in the repo.
 
@@ -49,3 +52,4 @@ python3 skills/tailor-sift/scripts/tailor.py render tests/fixtures/example-score
 
 1. Add an entry to the top of `CHANGELOG.md` and set the same version in `.claude-plugin/plugin.json`. Installed plugins update only when that version changes.
 2. Commit, then tag with `claude plugin tag . --push`, which checks that both manifests agree and pushes `tailor-sift--v<version>`.
+3. Anthropic's directory scans each push to `main`. Publish a version that passes from the developer portal at claude.ai/directory/manage.

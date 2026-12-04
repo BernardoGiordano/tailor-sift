@@ -1,5 +1,6 @@
 {
   "name": "tailor-sift",
+  "displayName": "Tailor Sift",
   "version": "1.0.0",
   "description": "Map your real coding skills from git, svn and hg history into an evidence-backed, scored catalog, then tailor CVs and job applications from it.",
   "author": {

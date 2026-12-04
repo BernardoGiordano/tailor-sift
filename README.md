@@ -1,6 +1,5 @@
 # tailor-sift
 
-[![skills.sh](https://skills.sh/b/BernardoGiordano/tailor-sift)](https://skills.sh/BernardoGiordano/tailor-sift)
 [![Check](https://github.com/BernardoGiordano/tailor-sift/actions/workflows/check.yml/badge.svg)](https://github.com/BernardoGiordano/tailor-sift/actions/workflows/check.yml)
 
 *Sift your commit history. Tailor every CV. (Tailor's Version.)*
@@ -13,7 +12,7 @@ An agent skill for Claude Code, Codex and other [Agent Skills](https://agentskil
 
 ## Install
 
-Pick one route per agent. A plugin updates when a new version is released. skills.sh copies files you own and update by hand. Installing both gives you the skill twice.
+Pick one route per agent, because two routes load the skill twice. Each route says how it updates.
 
 <details>
 <summary><strong>Claude Code</strong></summary>
@@ -22,12 +21,9 @@ Pick one route per agent. A plugin updates when a new version is released. skill
 claude plugin install tailor-sift --marketplace BernardoGiordano/tailor-sift
 ```
 
-Inside a session, `/plugin install tailor-sift --marketplace BernardoGiordano/tailor-sift` does the same (Claude Code 2.1.275 or later). To update:
+This needs Claude Code 2.1.292 or later. Inside a session, `/plugin install tailor-sift --marketplace BernardoGiordano/tailor-sift` asks you to confirm the marketplace and pick a scope (2.1.275 or later). On older versions, run `claude plugin marketplace add BernardoGiordano/tailor-sift`, then `claude plugin install tailor-sift@tailor-sift`.
 
-```bash
-claude plugin marketplace update tailor-sift
-claude plugin update tailor-sift
-```
+To update, run `claude plugin update tailor-sift`. To get new releases without asking, run `/plugin`, open the **Marketplaces** tab, select `tailor-sift` and turn on auto-update.
 
 </details>
 
@@ -39,7 +35,7 @@ codex plugin marketplace add BernardoGiordano/tailor-sift
 codex plugin add tailor-sift@tailor-sift
 ```
 
-Codex refreshes the marketplace at startup.
+Codex refreshes the marketplace at startup. To refresh now, run `codex plugin marketplace upgrade tailor-sift`.
 
 </details>
 
@@ -51,7 +47,9 @@ copilot plugin marketplace add BernardoGiordano/tailor-sift
 copilot plugin install tailor-sift@tailor-sift
 ```
 
-In VS Code, run **Chat: Install Plugin From Source** and enter `https://github.com/BernardoGiordano/tailor-sift`.
+To update, run `copilot plugin update tailor-sift`.
+
+In VS Code, run **Chat: Install Plugin from Source** and enter `https://github.com/BernardoGiordano/tailor-sift`. To update, run **Chat: Update Plugins**.
 
 </details>
 
@@ -92,7 +90,7 @@ ln -s "$PWD/tailor-sift/skills/tailor-sift" ~/.agents/skills/tailor-sift
 
 </details>
 
-Requirements: Python 3.9+ (standard library only) and the `git`, `svn` or `hg` command-line tools for the repositories you scan.
+Requirements: Python 3.9+ (standard library only) and the `git`, `svn` or `hg` command-line tools for the repositories you scan. The agent reads your repositories directly, so use one that runs on your computer, such as Claude Code, Codex, Copilot, Gemini CLI or Cowork. In claude.ai chat it can't reach your folders.
 
 ## Use it
 
@@ -144,7 +142,13 @@ Details and calibration examples: [scoring.md](skills/tailor-sift/references/sco
 
 ## Privacy
 
-The catalog can contain employer internals and client names. Keep the output folder out of public repositories. The scripts only read repositories, strip credentials from remote URLs and never send repository content anywhere. Confidential projects carry a `public_name` that the `query` and `export` commands use automatically.
+The catalog can contain employer internals and client names. Keep the output folder out of public repositories. Confidential projects carry a `public_name` that the `query` and `export` commands use automatically.
+
+The plugin has no hooks or MCP servers, and it never sends repository content anywhere. Here is everything it runs or contacts:
+
+- The Python scripts run read-only `git`, `svn` and `hg` commands on the folders you name. They write only to the output folder and the catalog file you point them at, and they strip credentials from remote URLs.
+- For svn working copies, `svn log` reads history from the repository's server, with the credentials svn already has.
+- Only if you give a GitHub handle and `gh` is logged in, the agent makes read-only GitHub API calls through `gh` for public stars, release downloads and merged pull requests. The calls are listed in [method.md](skills/tailor-sift/references/method.md) section 7.
 
 ## Develop
 

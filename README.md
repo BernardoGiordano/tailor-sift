@@ -1,8 +1,11 @@
-# tailor-sift
+<h1 align="center">tailor-sift</h1>
 
-[![skills.sh](https://skills.sh/b/BernardoGiordano/tailor-sift)](https://skills.sh/BernardoGiordano/tailor-sift) [![Check](https://github.com/BernardoGiordano/tailor-sift/actions/workflows/check.yml/badge.svg)](https://github.com/BernardoGiordano/tailor-sift/actions/workflows/check.yml)
+<p align="center">
+  <a href="https://skills.sh/BernardoGiordano/tailor-sift"><img src="https://skills.sh/b/BernardoGiordano/tailor-sift" alt="skills.sh"></a>
+  <a href="https://github.com/BernardoGiordano/tailor-sift/actions/workflows/check.yml"><img src="https://github.com/BernardoGiordano/tailor-sift/actions/workflows/check.yml/badge.svg" alt="Check"></a>
+</p>
 
-*Sift your commit history. Tailor every CV. (Tailor's Version.)*
+<p align="center"><em>Sift your commit history. Tailor every CV.</em> <sub>(Tailor's Version.)</sub></p>
 
 An agent skill for Claude Code, Codex and other [Agent Skills](https://agentskills.io) compatible agents. Point it at your version-controlled folders (git, svn, mercurial) and it maps your real software engineering skills into an evidence-backed catalog:
 
